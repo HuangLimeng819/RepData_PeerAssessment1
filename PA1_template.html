@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="chi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0">
+<title>Reproducible Research: Peer Assessment 1</title>
+<style type="text/css">
+:root {
+  --accent: steelblue;
+  --muted-bg: #f8f8f8;
+  --border-color: #eee;
+  --rule-color: #666;
+}
+body {
+  font-family: sans-serif;
+  max-width: 50em;
+  margin: auto;
+  padding: 1em;
+  line-height: 1.5;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.abstract, .footnotes, footer, #refs, div:has(> .caption) { font-size: .9em; }
+li li { font-size: .95em; }
+ul:has(li > input[type="checkbox"]) { list-style: none; padding-left: 1em; }
+*, :before, :after { box-sizing: border-box; }
+a { color: var(--accent); }
+pre, img { max-width: 100%; }
+pre {
+  white-space: pre-wrap; word-break: break-word;
+  code { display: block; padding: 1em; overflow-x: auto; }
+}
+:not(pre, th) > code, code[class], div > .caption { background: var(--muted-bg); }
+pre > code:is(:not([class]), .language-plain, .language-none, .plain), .box, .figure, .table { background: inherit; border: 1px solid var(--border-color); }
+pre > code {
+  &.message { border-color: #9eeaf9; }
+  &.warning { background: #fff3cd; border-color: #fff3cd; }
+  &.error { background: #f8d7da; border-color: #f8d7da; }
+}
+.fenced-chunk { border-left: 1px solid var(--rule-color); }
+.code-fence {
+  opacity: .4;
+  border: 1px dashed var(--rule-color);
+  border-left: 2px solid;
+  &:hover { opacity: inherit; }
+}
+.box, .figure, .table, table { margin: 1em auto; }
+div > .caption { padding: 1px 1em; }
+.figure { p:has(img, svg), pre:has(svg) { text-align: center; } }
+.flex-col { display: flex; justify-content: space-between; }
+table {
+  &:only-child:not(.table > *) { margin: auto; }
+  th, td { padding: 5px; font-variant-numeric: tabular-nums; }
+  &:not([class]) {
+    thead, tfoot, tr:nth-child(even) { background: var(--muted-bg); }
+    thead th { border-bottom: 1px solid #ddd; }
+    border-top: 1px solid var(--rule-color);
+    border-bottom: 1px solid var(--rule-color);
+  }
+}
+blockquote {
+  color: #666;
+  margin: 0;
+  padding: 1px 1em;
+  border-left: .5em solid var(--border-color);
+}
+hr, .footnotes::before { border: 1px dashed #ddd; }
+.frontmatter { text-align: center; }
+#TOC {
+  a { text-decoration: none; }
+  ul { list-style: none; padding-left: 1em; }
+  & > ul { padding: 0; columns: 18em; }
+  ul ul { border-left: 1px solid lightsteelblue; }
+}
+article h2 { border-bottom: 1px solid var(--rule-color); }
+.appendix ~ h2 { border-bottom-style: dashed; }
+.main-number::after { content: "."; }
+span[class^="ref-number-"] { font-weight: bold; }
+.ref-number-fig::after, .ref-number-tab::after { content: ":"; }
+.cross-ref-chp::before { content: "Chapter "; }
+.cross-ref-sec::before { content: "Section "; }
+.cross-ref-apd::before { content: "Appendix "; }
+.cross-ref-fig::before, .ref-number-fig::before { content: "Figure "; }
+.cross-ref-tab::before, .ref-number-tab::before { content: "Table "; }
+.cross-ref-eqn::before, .MathJax_ref:has(mjx-mtext > mjx-c + mjx-c)::before { content: "Equation "; }
+.abstract, #refs {
+  &::before { display: block; margin: 1em auto; font-weight: bold; }
+}
+.abstract::before { content: "Abstract"; text-align: center; }
+#refs::before { content: "Bibliography"; font-size: 1.5em; }
+.ref-paren-open::before { content: "("; }
+.ref-paren-close::after { content: ")"; }
+.ref-semicolon::after { content: "; "; }
+.ref-and::after { content: " and "; }
+.ref-et-al::after { content: " et al."; font-style: italic; }
+.footnote-ref a {
+  &::before { content: "["; }
+  &::after { content: "]"; }
+}
+section.footnotes {
+  margin-top: 2em;
+  &::before { content: ""; display: block; max-width: 20em; }
+}
+.fade {
+  background: repeating-linear-gradient(135deg, white, white 30px, #ddd 32px, #ddd 32px);
+  opacity: 0.6;
+}
+@media (prefers-color-scheme: dark) {
+  :is(html, img, video, iframe) {
+    &:not(.no-invert, .no-invert *), .no-invert:not(&) { filter: invert(1); }
+  }
+  body { background: #ededed; }
+}
+@media print {
+  body { max-width: 100%; }
+  tr, img { break-inside: avoid; }
+}
+@media only screen and (min-width: 62em) {
+  body:not(.pagesjs) pre:has(.line-numbers):not(:hover) { white-space: pre; }
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/prism-xcode.min.css">
+</head>
+<body>
+<header class="frontmatter">
+<div class="title"><h1>Reproducible Research: Peer Assessment 1</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<h2 id="sec:loading-and-preprocessing-the-data">Loading and preprocessing the data</h2>
+<p>The data come from a personal activity monitoring device that recorded the
+number of steps taken in five-minute intervals over two months (October and
+November 2012). The repository includes <code>activity.zip</code>, which contains
+<code>activity.csv</code>. The code below extracts the CSV only if it is not already
+present, reads it with <code>read.csv()</code>, converts <code>date</code> to a <code>Date</code>, and adds a
+helper column for plotting.</p>
+<pre><code class="language-r">library(knitr)
+library(lattice)
+
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = &quot;center&quot;,
+  dpi = 120
+)
+
+# Make weekday names predictable when dates are classified later.
+invisible(Sys.setlocale(&quot;LC_TIME&quot;, &quot;C&quot;))
+</code></pre>
+<pre><code class="language-r">if (!file.exists(&quot;activity.csv&quot;)) {
+  unzip(&quot;activity.zip&quot;)
+}
+
+activity &lt;- read.csv(&quot;activity.csv&quot;, stringsAsFactors = FALSE)
+activity$date &lt;- as.Date(activity$date)
+
+# Convert an HHMM interval (for example, 835 means 08:35) to minutes after midnight.
+to_minutes &lt;- function(interval) (interval %/% 100) * 60 + interval %% 100
+activity$time_minutes &lt;- to_minutes(activity$interval)
+
+str(activity)
+</code></pre>
+<pre><code>## 'data.frame':	17568 obs. of  4 variables:
+##  $ steps       : int  NA NA NA NA NA NA NA NA NA NA ...
+##  $ date        : Date, format: &quot;2012-10-01&quot; &quot;2012-10-01&quot; ...
+##  $ interval    : int  0 5 10 15 20 25 30 35 40 45 ...
+##  $ time_minutes: num  0 5 10 15 20 25 30 35 40 45 ...
+</code></pre>
+<pre><code class="language-r">head(activity[c(&quot;steps&quot;, &quot;date&quot;, &quot;interval&quot;, &quot;time_minutes&quot;)])
+</code></pre>
+<pre><code>##   steps       date interval time_minutes
+## 1    NA 2012-10-01        0            0
+## 2    NA 2012-10-01        5            5
+## 3    NA 2012-10-01       10           10
+## 4    NA 2012-10-01       15           15
+## 5    NA 2012-10-01       20           20
+## 6    NA 2012-10-01       25           25
+</code></pre>
+<p>The three original variables are <code>steps</code> (integer counts, with missing values
+coded as <code>NA</code>), <code>date</code> (read as a <code>Date</code>), and <code>interval</code> (the five-minute
+interval identifier). <code>time_minutes</code> is added solely to give the plots an
+evenly spaced time axis; the original <code>interval</code> column is kept unchanged.</p>
+<h2 id="sec:what-is-mean-total-number-of-steps-taken-per-day">What is mean total number of steps taken per day?</h2>
+<p>For this part, missing values are ignored. Eight days have no observations at
+all, so they are omitted from the daily totals rather than treated as
+zero-step days. Daily totals are computed for the days with observed data.</p>
+<pre><code class="language-r">daily_steps &lt;- aggregate(
+  steps ~ date,
+  data = activity,
+  FUN = function(x) if (all(is.na(x))) NA_real_ else sum(x, na.rm = TRUE)
+)
+
+daily_steps_valid &lt;- daily_steps[!is.na(daily_steps$steps), ]
+nrow(daily_steps_valid)
+</code></pre>
+<pre><code>## [1] 53
+</code></pre>
+<pre><code class="language-r">hist_breaks &lt;- seq(0, 22500, by = 2500)
+
+hist(
+  daily_steps_valid$steps,
+  breaks = hist_breaks,
+  xlim = c(0, 22500),
+  ylim = c(0, 30),
+  col = &quot;steelblue&quot;,
+  border = &quot;white&quot;,
+  main = &quot;Total steps per day (observed days)&quot;,
+  xlab = &quot;Total steps per day&quot;,
+  ylab = &quot;Number of days&quot;
+)
+abline(v = mean(daily_steps_valid$steps), col = &quot;#C0392B&quot;, lwd = 2)
+abline(v = median(daily_steps_valid$steps), col = &quot;#E67E22&quot;, lwd = 2, lty = 2)
+legend(
+  &quot;topright&quot;,
+  legend = c(&quot;Mean&quot;, &quot;Median&quot;),
+  col = c(&quot;#C0392B&quot;, &quot;#E67E22&quot;),
+  lty = c(1, 2),
+  lwd = 2,
+  bty = &quot;n&quot;
+)
+</code></pre>
+<div class="figure" style="text-align: center">
+<img src="data:image/png;base64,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" alt="Total number of steps taken per day on days with observed data."  />
+<p class="caption">Total number of steps taken per day on days with observed data.</p>
+</div>
+<pre><code class="language-r">mean_observed &lt;- mean(daily_steps_valid$steps)
+median_observed &lt;- median(daily_steps_valid$steps)
+sd_observed &lt;- sd(daily_steps_valid$steps)
+
+mean_observed
+</code></pre>
+<pre><code>## [1] 10766.19
+</code></pre>
+<pre><code class="language-r">median_observed
+</code></pre>
+<pre><code>## [1] 10765
+</code></pre>
+<pre><code class="language-r">sd_observed
+</code></pre>
+<pre><code>## [1] 4269.18
+</code></pre>
+<p>Across the 53 days with observed data, the <strong>mean
+total number of steps per day is
+10,766.19</strong> and the
+<strong>median is
+10,765</strong>.
+The daily totals range from
+41 to
+21,194 steps.
+The most common 2,500-step bin is 10,000-12,500 steps per day, with a
+right tail toward the maximum.</p>
+<h2 id="sec:what-is-the-average-daily-activity-pattern">What is the average daily activity pattern?</h2>
+<p>For each five-minute interval, I average the number of steps over all days on
+which that interval was observed (<code>na.rm = TRUE</code>). The time-series plot uses
+<code>time_minutes</code>, ranging from 0 (00:00) to 1435 (23:55), so that the intervals
+are equally spaced. The original <code>interval</code> value is retained for reporting
+the peak.</p>
+<pre><code class="language-r">interval_profile &lt;- aggregate(
+  steps ~ interval + time_minutes,
+  data = activity,
+  FUN = mean,
+  na.rm = TRUE
+)
+interval_profile &lt;- interval_profile[order(interval_profile$time_minutes), ]
+
+time_ticks &lt;- seq(0, 24 * 60, by = 180)
+time_labels &lt;- sprintf(&quot;%02d:%02d&quot;, time_ticks %/% 60, time_ticks %% 60)
+
+nrow(interval_profile)
+</code></pre>
+<pre><code>## [1] 288
+</code></pre>
+<pre><code class="language-r">head(interval_profile, 3)
+</code></pre>
+<pre><code>##   interval time_minutes     steps
+## 1        0            0 1.7169811
+## 2        5            5 0.3396226
+## 3       10           10 0.1320755
+</code></pre>
+<pre><code class="language-r">par(mar = c(4.5, 4.5, 2.5, 1))
+
+plot(
+  interval_profile$time_minutes,
+  interval_profile$steps,
+  type = &quot;l&quot;,
+  col = &quot;#1F618D&quot;,
+  lwd = 1.8,
+  xaxt = &quot;n&quot;,
+  xlab = &quot;Time of day (five-minute intervals)&quot;,
+  ylab = &quot;Average number of steps&quot;,
+  main = &quot;Average daily activity pattern&quot;
+)
+axis(1, at = time_ticks, labels = time_labels, cex.axis = 0.8)
+</code></pre>
+<div class="figure" style="text-align: center">
+<img src="data:image/png;base64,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" alt="Average number of steps taken at each five-minute interval across all days."  />
+<p class="caption">Average number of steps taken at each five-minute interval across all days.</p>
+</div>
+<pre><code class="language-r">peak_row &lt;- interval_profile[which.max(interval_profile$steps), ]
+peak_interval &lt;- peak_row$interval
+peak_average &lt;- peak_row$steps
+
+peak_interval
+</code></pre>
+<pre><code>## [1] 835
+</code></pre>
+<pre><code class="language-r">peak_average
+</code></pre>
+<pre><code>## [1] 206.1698
+</code></pre>
+<p>The five-minute interval with the largest average number of steps is
+<strong>interval 835</strong> (08:35 to 08:39), with an average of
+<strong>206.17 steps</strong> across all
+days. This is the largest average among all 288 five-minute intervals.</p>
+<h2 id="sec:imputing-missing-values">Imputing missing values</h2>
+<h3 id="sec:counting-the-missing-values">Counting the missing values</h3>
+<pre><code class="language-r">missing_steps &lt;- sum(is.na(activity$steps))
+rows_with_missing &lt;- sum(!complete.cases(activity[c(&quot;steps&quot;, &quot;date&quot;, &quot;interval&quot;)]))
+pct_missing &lt;- 100 * missing_steps / nrow(activity)
+missing_by_date &lt;- as.data.frame(table(date = activity$date[is.na(activity$steps)]))
+names(missing_by_date)[2] &lt;- &quot;missing_values&quot;
+
+missing_steps
+</code></pre>
+<pre><code>## [1] 2304
+</code></pre>
+<pre><code class="language-r">rows_with_missing
+</code></pre>
+<pre><code>## [1] 2304
+</code></pre>
+<pre><code class="language-r">pct_missing
+</code></pre>
+<pre><code>## [1] 13.11475
+</code></pre>
+<pre><code class="language-r">colSums(is.na(activity[c(&quot;steps&quot;, &quot;date&quot;, &quot;interval&quot;)]))
+</code></pre>
+<pre><code>##    steps     date interval 
+##     2304        0        0
+</code></pre>
+<pre><code class="language-r">missing_by_date
+</code></pre>
+<pre><code>##         date missing_values
+## 1 2012-10-01            288
+## 2 2012-10-08            288
+## 3 2012-11-01            288
+## 4 2012-11-04            288
+## 5 2012-11-09            288
+## 6 2012-11-10            288
+## 7 2012-11-14            288
+## 8 2012-11-30            288
+</code></pre>
+<p><strong>There are 2304 missing values in total</strong>, and 2304
+rows contain at least one missing value. This is
+13.1% of the 17568
+observations. All missing values are in <code>steps</code>; <code>date</code> and <code>interval</code> contain
+no missing values. The missing data occur on eight whole days
+(2012-10-01, 2012-10-08, 2012-11-01, 2012-11-04, 2012-11-09, 2012-11-10, 2012-11-14, 2012-11-30), each with all 288
+five-minute intervals missing.</p>
+<h3 id="sec:imputation-strategy">Imputation strategy</h3>
+<p>Because the eight incomplete days are missing in their entirety, a mean for a
+given day cannot be calculated. I therefore fill every missing <code>steps</code> value
+with the <strong>mean number of steps for the same five-minute interval across all
+days on which it was observed</strong>. This preserves the shape of the daily
+activity profile and does not introduce extreme values. The interval means
+are not rounded, so an imputed count can be fractional.</p>
+<pre><code class="language-r">interval_means &lt;- aggregate(
+  steps ~ interval,
+  data = activity,
+  FUN = mean,
+  na.rm = TRUE
+)
+
+imputed_activity &lt;- activity
+missing_idx &lt;- is.na(imputed_activity$steps)
+imputed_activity$steps[missing_idx] &lt;-
+  interval_means$steps[match(
+    imputed_activity$interval[missing_idx],
+    interval_means$interval
+  )]
+
+sum(is.na(imputed_activity$steps))
+</code></pre>
+<pre><code>## [1] 0
+</code></pre>
+<pre><code class="language-r">head(
+  data.frame(
+    date = imputed_activity$date[missing_idx],
+    interval = imputed_activity$interval[missing_idx],
+    imputed_steps = imputed_activity$steps[missing_idx]
+  ),
+  5
+)
+</code></pre>
+<pre><code>##         date interval imputed_steps
+## 1 2012-10-01        0     1.7169811
+## 2 2012-10-01        5     0.3396226
+## 3 2012-10-01       10     0.1320755
+## 4 2012-10-01       15     0.1509434
+## 5 2012-10-01       20     0.0754717
+</code></pre>
+<p>After imputation, the new dataset has 0
+missing step counts. For example, the first few missing entries on 2012-10-01
+are replaced by the corresponding interval averages shown above.</p>
+<h3 id="sec:daily-totals-after-imputation">Daily totals after imputation</h3>
+<pre><code class="language-r">imputed_daily_steps &lt;- aggregate(
+  steps ~ date,
+  data = imputed_activity,
+  FUN = sum
+)
+
+nrow(imputed_daily_steps)
+</code></pre>
+<pre><code>## [1] 61
+</code></pre>
+<pre><code class="language-r">mean_imputed &lt;- mean(imputed_daily_steps$steps)
+median_imputed &lt;- median(imputed_daily_steps$steps)
+sd_imputed &lt;- sd(imputed_daily_steps$steps)
+
+data.frame(
+  dataset = c(&quot;Observed days&quot;, &quot;After imputation&quot;),
+  days = c(nrow(daily_steps_valid), nrow(imputed_daily_steps)),
+  mean = c(mean_observed, mean_imputed),
+  median = c(median_observed, median_imputed),
+  sd = c(sd_observed, sd_imputed)
+)
+</code></pre>
+<pre><code>##            dataset days     mean   median       sd
+## 1    Observed days   53 10766.19 10765.00 4269.180
+## 2 After imputation   61 10766.19 10766.19 3974.391
+</code></pre>
+<pre><code class="language-r">hist(
+  imputed_daily_steps$steps,
+  breaks = hist_breaks,
+  xlim = c(0, 22500),
+  ylim = c(0, 30),
+  col = &quot;steelblue&quot;,
+  border = &quot;white&quot;,
+  main = &quot;Total steps per day (after imputation)&quot;,
+  xlab = &quot;Total steps per day&quot;,
+  ylab = &quot;Number of days&quot;
+)
+abline(v = mean_imputed, col = &quot;#C0392B&quot;, lwd = 2)
+abline(v = median_imputed, col = &quot;#E67E22&quot;, lwd = 2, lty = 2)
+legend(
+  &quot;topright&quot;,
+  legend = c(&quot;Mean&quot;, &quot;Median&quot;),
+  col = c(&quot;#C0392B&quot;, &quot;#E67E22&quot;),
+  lty = c(1, 2),
+  lwd = 2,
+  bty = &quot;n&quot;
+)
+</code></pre>
+<div class="figure" style="text-align: center">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA/wAAAJYCAMAAADohR2FAAAA/FBMVEUAAAAAADoAAGYAOjoAOmYAOpAAZpAAZrY6AAA6ADo6OgA6Ojo6OmY6Zjo6ZmY6ZpA6ZrY6kLY6kNtGgrRmAABmOgBmOjpmOmZmZgBmZjpmZmZmZpBmkJBmkLZmkNtmtpBmtrZmtttmtv+QOgCQZgCQZjqQZmaQZpCQkDqQkGaQkLaQtraQttuQtv+Q29uQ2/+2ZgC2Zjq2kDq2kGa2kJC2tma2tra2ttu227a229u22/+2/7a2/9u2///AOSvbkDrbkGbbtmbbtpDbtrbbttvb25Db27bb29vb2//b/7bb/9vb///mfiL/tmb/25D/27b/29v//7b//9v///8uxthdAAAACXBIWXMAABJ0AAASdAHeZh94AAAgAElEQVR4nO3dC3/b2JmY8UNdKtZSLUelPB2l3q3F9XRn113TceKJ1fUolpNoGpmSCX7/71JcifOCAC8gjnCO3uf/240lEQSOOHxI3AiZOQCVTN8DANAP4geUIn5AKeIHlCJ+QCniB5QifkAp4geUIn5AKeIHlCJ+QCniB5QifkAp4geUIn5AKeIHlCJ+QCniB5QifkAp4geUIn5AKeIHlCJ+QCniB5QifkAp4geUIn5AKeIHlCJ+QCniB5QifkAp4geUIn5AKeIHlCJ+QCniB5QifkAp4geUIn5AKeIHlCJ+QCni39m1sex9Xro9+vB/qj+ajczgXdP8aqZ3JBobc7bZpBNzeFf92ZdnxgzONhrwyl94jdrZZz/cZLbxL3nUcslPHfHvbE38N+fmsvqzVU/auukd2Tz+++HyoLLf+2yjAe8Qf+3s8x9uNNtp+9edJ474d7Y6/vj5uVX8tdM7snH88YRLv1hy56O7DQfcPv6mx2/z+OOJltdaMCf+rkxr1/jnTyT++I1/adXZCtDlgFfGv5kJb/31iL8bIv6bl/E6wMnb5MtJtkJwlGylxpvIZv918tNK/A9vhvHW88mVmH7+93gug9OrfO6H/3gfT5R9a9/BGoCYxL57vG5y9pehObiylhjf+Oofefzl0BZVyRFO8p9Wfofkh/UDri4xn10yn4d4qvjn0YehGfxTzcjjF5r0kczmX/v4LX5YjtJ6yJM5HP4j2SGRDTRZAFv9dYi/G1b8yftpKlnZLJ+8+Vfp81CmFT9ZM6KlfGticJnNfX9YfmvfwRqAPYm4e/z1sdgkmWZTHpxn8VtDm+ShTI21rhwPN7uvnDD9Hf+ldsDVJZbxP8+2jj6N8z0Gdb9cbfzLyy7jFw95MofkNyvmXw4fEvF3w4q/eJbK52lWUxxF8mwV8cfP3MHrefSHdA729HlM7+blN+k04g7WAKxJ5N3zLH9XTJt0VTibi6EVv8fE3iAoXgnsCZfiX7fEPH5JDDX7tiH+mmWX8YuHvHxtzH+X5KXhsbakgkL83SjjT57Lh/Fq7XuTPuWKFelszTl5Xl5W4s+/ySfM/0mesPGT/eE8fT4n8xy8TXuPm5R3KAdgTSLvnqR4ZO3zSr5/kd2aJG4PLQ9Frppc56sD1d/B3uZfvUQr/t/dpe/T8Zr/dfnKVo68En/j42fv8Ks85MlEyavjxOQP0GTjI5q6EH83yvgn+dtkuje8mmj5jBbxxy38229iivgJnE6RveFNrafx4Z28QzkAaxJ597yyQj6yrJJFFfmCr4tXG2sPuYynUmXtgCtLtOJPZntt7JLlyJvib1q2NdviF8vnu/h38eIFifi7sYi/3IN+nT4lyydv9PWnZJfV8htrvtI6eJU8gfPp5brwYu5Te9sgu0N1AOkX8u7XIuVyiOUX5dCy9kTu1kEB+TvY8a9colXpUTnW8p72L9cYf/2y49lWH/LidWhx1+pokCH+biyeweWTNftR8X30pmhjKf7F7iprZd5qydoSz78Qd6gOoBp/PE3lyb8YYl6NGFq63r88vuw1ovI7NMS/vMQt47fTbXr8rPirDznxb4j4u7HunT/tdf9//rlmtX+eH7oz9mbCtLo3z+5D3KF2Enn31e/8cmjpOrI8rl9Mv/Q7VOJvXmKb+OXmfeOy69/57XUH4m9C/N1Yt80vn8o1J/l8/zC0XywW26vF3O3NYnGH2knk3atP/onY5l/eibb3r2L3eBHX0u9Q2eZfscQ18Ve2+YudB9ZiGpddv81P/Jsg/m6s29s/XRzHWoq/uOu0uqawd1U8ndMd4q+LHeLyDuVcrEnk3atP/mJv/8ie3aLeSb7dXposDsjL36G6t795ieviL0eezv6/3M1vhqsfv9V7+5fiZ4dfDeLvRhn/YoN8cT5P8tT8W/ommx5cq8afnyT/kL2/5tPfrT7Ob92hHIA1ydJR92qKC2f5+38xtPyuIpbr8vi5+B0W8S8NeNv4rZHbg7tsfvxMftwjmW3lIV+Kn0N99Yi/G3Vn+J2mT/9J9jwtz0M5azzDL+0ln37xeaHiPffHRVmVO5QDsCYRd19a7c1nMHhWHOe3Js7KEifFTO2hWb+DtaZQGfC22/z2yPMXg/1niwP8S49f8cOlM/xO8zP8RPzJSVGc3F+D+LvRdG5/tpt68OIuOZfdnHxarNuLA+/paev5HfLpi7lcLeb+pTxxX9zBGoA1iX335W3e9Nz+06vsLVEMbZ6WJU+HLc6Prf4O+TGDmgFvvcNPjDx+f99PP3hwOa9//Ioflo9j5dx+Ef+M03vrEX8IGj8zuNUkm5osbSJPKqsCnepw5I0LYJO/DvGH4FHj/zJcSr3uI72dcR4/H+ltQPwheLz4i11plR9PHPbpOv74V+KNvxbxh+Dx4s92nS2t49ddxqsrruPnMl5NiD8Ejxv/wdvln0/cvXu6jt/h0ANH/IBSxA8oRfyAUsQPKEX8gFLEDyhF/IBSxA8oRfyAUsQPKEX8gFLEDyhF/IBSxA8oRfyAUsQPKEX8gFLEDyhF/IBSxA8oRfyAUsQPKEX8gFLEDyhF/IBSxA8oRfyAUsQPKEX8gFLEDyhF/IBSxA8oRfyAUsQPKEX8+PXXvkeAXhA/iF8p4gfxK7VT/NHt7e1dVyNBX75963sE6EX7+G9emszJ2w7Hg8dH/Eq1jT8aGzM4ubi4eDk05pC3/5ARv1Jt4782e1f5lw8jc9bVcNAD4leqZfzRePBu8c39kLf+kBG/Ui3jn432Ptd/g+AQv1JdvPNP2egPGvEr1X6bf1Ds5L8Zss0fNOJXqvWhvvfGmP3j4+Nn8b8vuhwRHhvxK9X+OP/Dm2fpYf7906v1E8NjnOGnFKf3gviV2jn+6LZ2trZdFwG3iF+p9mV+//hLvO5/Hsd9unpfP/F7jviV2mmH38F/js3BxdCsPsxP/J4jfqV2ONT36sPQJAf5osnqQ33E7zniV2qnk3ym2Xv+mtN7id9zxN+n6f7vF5+S+enZ5WMueqfTe2ejtPo1p/cSv+c4zt+nafmp2IkxYcSfvPNHX/8tGfb9kPhDRvx9iuPPT5WfjY6DiD9+kToqVvXjbf4jF4vAIyH+Pk3N82G2z+x671/DiH92Xuzjn43Y2x824u/T1PxunK73R+Oj6zT+6H28MvAqfW99SC6XdfA2ufHwb+dm8E+dLrp1mdGHkyL+Nef3Er/niL8bv25g+V5Tc3adrvffDy/T+ON300TygjDNT5O7TK+clej0I3SPUCbxe474O7FJ+/Xx36fr/dd7n9P4J+bFXfLuf5YcU3ubb1bH8R9eRX/o9sPzxA/i71Mcf5Ss98dr/fMk/tko3YMWjRedT9P4k7WD/PBaV4gfxN+nOP55st4/jcNP4r8f5uv66Z6071//+OMwjd86tt4V4gfx9ymJP/n/SVx3En+xnZ/En350Jkb8cIQz/PqUhB9H/f+Stf3snX9x4Dze0D/4/cdPU+KHK8TfpyT++WTwc7KvL9vmXxw5z18HrokfrhB/n9L4p9kmfr63//BqPv8yPLy7H+5dpUf9iR+OEH+f0vhno/QsWfs4/+Dd4uC+ObwjfjhB/H1K44/f7pNz+/Iz/N4MjUnPnIvexC8Cp3+ONwSIH04Qv1LED+JXivjBcX6liB/ErxTxg/iVIn4Qv1LED+JXivhB/EoRP4hfKeIH8fdp/XX7k8/3ZGf4dYz4Qfx9Wn/dfuKHM5zh16f11+23PuHfLeIH8fdp/XX7iR/OEH+f1l63/8XfFqv9HV/Gn/hB/N34llv1/fK9Vl23P7uY5/Mi/q4v40/8IP5OfKvEXvv98t1WXLc/+/JLcfXezi/jT/wg/j6tuG7//TCNu7yGX36Hri7jT/wg/j6tuG5/dpEf+1Bft5fxJ35wnL9PK67bX42/68v4Ez+Iv08rrttfib/zy/gTP4i/Tyuu25/HXWzzd34Zf+IH8fdpxXX74y+P7uY3w0X8HV/Gn/hB/H1acd3+/Mvn5Wp/t5fxJ34Qf59WXbd//vDGmBeLHX5dX8af+EH8ShE/iF8p4gfxK0X84Aw/pXYu8/Y354uAW8SvVMsyo6+/JPsZk52RxUePu14EOvbfm/z6a+NNm+j790JbLcvMTkOajczg+Y9mzQcLid8PxA9pp/jTE5CSzxavvKYA8fuB+CHtEv9slF15MP/YcceLQMeIH9Ju8WcfQbA+itDhItAx4oe022p/8c5P/AForPfbN+JXqXX8ZnDy6k/ptcfSi4p1vwh0jPghtT3Ud/PTcXa1keR1YPUfEyF+PxA/pF3K/P715x+S+E+vVk5G/H4gfkic3qsG8UNyVKaxuVkEtkT8kFqXGb0/Pj75lH7Job4gED+ktmXOsqsIv0jO7iH+IBA/pLZlplcZfBinp/UTfxCIH1LbQ33j7Pye5DLCxB+Gxno5w0+pnc7wmydrAGfEHwbih9Q6/uydP/lI3yXxB4H4IbXf5s8/xjs7N/9M/CEgfkhty7wfmsOs+GS/P/EHgPghtS7z4bwoPnpP/CEgfkidlBn9lYt5+I/4IXFuvxqN9XKcXyniV4P4IRG/GsQPifjVIH5IxK8G8UMifjWIHxLxq0H8kIhfDeKHRPxqED8k4lejsV7O8FOK+NUgfkjErwbxQyJ+NYgfEvGrQfyQiF8N4odE/GoQPyTiV6OxXo7zK0X8ahA/JOJXg/ghEb8axA+J+NUgfkjErwbxQyJ+NYgfEvGrQfyQiF8N4odE/Go01ssZfkoRvxrED4n41SB+SMSvBvFDIn41iB8S8atB/JCIXw3ih0T8ajTWy3F+pYhfDeKHRPxqED8k4leD+CHJMv96N78/N/tvHS4CfSF+SHaZs9He52hsYpeb3Tm6vb2922oR6A/xQ7LLnJiju6nZ+zw1h+uTnt+8NJmTNSsKxO8H4odklZm88ScvANkXayRrCIOTi4uLl0Oz5rWC+P1A/JAq8c9G5myj+K/N3lX+5UNyn80WgR4RPySrzGg8eHc/HLyb3w/XrvYn0y6+WTM98fuhsV7O8FPKLvPa7D+L1/rjNfqV7+QJsXKwZk2B+P1A/JDsMqP3xhx8jltev79PvPOv2UFI/H4gfkiVMpOIo982uN+1GRQ7+W+GbPOHgPgh2Tv8/vdV83RL4rUEs398fPws/vfFpotAj4gfktjbbwanm/f/8OZZeph/f919iN8PxA/JLvP7h6Exg1ebrPW3XQT6Q/yQKmV21b+x7TozdKKxXo7zK7Vc5vcP8er8/ut1d4zeHx+ffEq/5FBfEIgf0lKZUdJ+/H8Hq7fkZ+fpm/qL5PAA8QeB+CHJMtN3/YO3d8kh/9UH+yfm8Gr+ME6nIv4gED8k+/TepPzBq6z5NUEXJ/lcmyPiDwTxQxKH+qwjfbOXp6ve+Re9T9Z/EIj4/UD8kOx3/tvN7xa/UGSn90Zjc0n8QSB+SG3LnBSn9M7OzT8TfwiIH5Io8+blcWq4/vP890NzmE2U7Pcn/gAQPyS7zOnitJzDtfHPH86L4qP3xB+Cxno5w08pcTEPc/T388F//MVYH9fdSPRXPtLrP+KHJPf2v4u35S+z43dOFoEeET+k6gU8r83ZJpfxarkI9Ij4IYnV/jj+6YYX8Gy3CPSI+CHJ6/Zfpu/69xvs7W+5CPSH+CHZZSbRR2Nz8oxt/qeI+CGJMu9/+Jwetj/o8o2f+D3RWC/H+ZWqKfN7l3v76heBHhA/JP5EtxrEDykvc5af2Js7YYff00P8kIr4R+Kqe+ztf4KIH5L8iz2D1/H2/pfhi063+onfD8QPqXqcPzHlUN9TRPyQqqf3ii86XwR6RPyQqh/sSXCG35NE/JDkan+6uh9NWO1/ihrr5Qw/peTpvWb/4uJi2O3OfuL3BPFDEmU+vEwP9G3x1zq3XgR6Q/yQqmXeftziGr7tFoF+ED8kTu9Vg/ghEb8axA+J+NUgfkjEr0ZjvRznV4r41SB+SEWZX7s9vFe3CPSL+CEtPtK79zn66fcdX8NHLAI9I35IVvwdf56nugj0jPgh5WVGYzP4cTh4fpHpdBWA+P1A/JCKMu+HXMnniSN+SGWZ0d9He59uM7+5WQT6RPyQ7D/XxQ6/J434IVXKjG4/3nb9CkD8fmislzP8lJIf6X2TbvEf8JHep4j4IdllzkZmwMU8nizih1S5jFeyys9lvJ4m4odUfwHPQ47zPz3ED4lLd6tB/JDsQ33jNu/8688JIH4/ED8ku8xrk0Yfjddv80dff0kmTQ8PDF6tfqkgfj801stxfqXE3v5zY04uXhpzsHatP9sySA4PPP/RmNUrCsTvB+KHJMqM3qfH+Tf4O51Z/NnhgXhN4WzjRaA3xA+pWub3zc7rT+MvDg+s2UdA/H4gfkgty8zjz44KrDk6QPx+IH5Iu8Q/nxTv/MQfAOKH1Dp+Mzh59adhsrG/7oxA4vcD8UNqWWZ089NxftWP+HVg9TlBxO8H4oe0S5nfv/78QxL/mj/sSfx+IH5IXLdfjcZ6OcNPKfv03jcbHODfdLa2rmaKnRA/pLoP9rhbBHpE/JDqPtjjbhHoEfFDsst8OD/49w2v3ht9/Wj7hTP8/Ef8kMRq/+bX7bemXTs98fuB+CGJS3dfXGz8F3uisTnknT8oxA+pdZmb7yEgfj801stxfqWWytz4j/XMRhte74f4/UD8kOTn+T8kl+2e/bDZW/r0+HL7RaA3xA/JLjPejt9P4h91e8iP+P1A/JDkNfzO0hN9ply3/ykifkiVk3zERTq6XwR6RPyQKqf3Ev/TRfyQ6t75+Ys9TxLxQ5J/qy/d5t/kuv1tF4H+ED+kynX794eD/8Zf6X2aGuvlDD+l6q7bf9rlSj/x+4L4IS1ft//W9SLQD+KHVCkz+vrxU7fv+8TvC+KHJMp8OE9X+w9WX5Bzp0WgN8QPyS7zfmj2X338+Rk7/J4k4ockD/Wlh/jW/RGOXRaB/hA/JHGGX/6BnjV/fmuHRaBHjfVynF+puqv3cnrvk0T8kORqf/YBfT7V9yQRP6SizO/JRXv/ZfA6/vJm2N0f77AXgX4RP6S8zG2uxttyEegZ8UPKy7Su3LvZ1Xu3XwR6RvyQ+EOdahA/JOJXg/ghyU/1ffwjq/1PFvFDssucDtnh94Q11ssZfkqJy3iZg3/f4M9v7bAI9Ij4IdWd3utuEegR8UMS7/zdfpqvZhHoEfFDkn+0Y7O/v7XDItAf4ockyvzLfz1lm//JIn5I4m/1vWFv/xNG/JDkp/oGnN77dDXWy3F+pdjbrwbxQ6q7mIe7RaBHxA+Jvf1qED8kUeb14PVt6jdni0BviB+SWO3nYh5PGfFDss/w+4mLeTxlxA+Jz/OrQfyQiF8N4odkb/O/PC6csM3/9DTWyxl+Su20wy+6vb1dv3eA+P1A/JCWy4xuhmeb3PPmZf5KcfJ220WgD8QPqa7MqVlffzQ2ZnBycXHxcmjM4cq3f+L3A/FDqitzk/N8r83eVf7lw2j1iwXx+4H4IdWVucFf6Y3G1oeA7ocr3/qJ3w/ED8ku83t2bu/fz9esx88rKwdr1hSI3w/ED6l2b//6j/aKd/7p6hcL4vdDY70c51eq7vTeVxt8rufaDIqd/DdDtvlDQPyQWpf5Pl5D2D8+Pn4W//vCzSLQKeKH1L7MhzfP0m2E/dOr1RMSvx+IH1JepnVqL6f3PlHED6mIvzy1t5PP84u57TxIdIH4IS2X+XBuBq/dLgJ9cBb/TvdeOWc4VS0z+oMx6zbid1wE+tHYGPErVSnz5rw8hLdK9PWjbeVf+CF+PzQ2RvxKiTKj98a82OgKXtvsIyB+PzQ2tusZfjvde+Wc4ZRd5pehOdh0jT8am0Pe+YPS2BjxK1WWmezoe7X5hTvFCb4bLgJ9amyM+JUqyow+DLfc0Tcbrf34j1wE+tXYGPErVRznHxtzuuFqfGF6vNkf+CF+PzQ2RvxKOTrJp2YR6FljY8SvVF7mNofuWi4CPWtsjPiV4rr9ajQ2xnF+pYhfjcbGiF8p4lejsTHiV4r41WhsjPiVIn41GhsjfqWIX43GxohfKeJXo7Ex4leK+NVobIz4lSJ+NRobI36liF+NxsY4w08p4lejsTHiV4r41WhsjPiVIn41GhsjfqWIX43GxohfKeJXo7Ex4leK+NVobIz4lSJ+NRob4zi/UsSvRmNjxK8U8avR2BjxK0X8ajQ2RvxKEb8ajY0Rv1LEr0ZjY8SvFPGr0dgY8StF/Go0Nkb8ShG/Go2NEb9SxO8ZdyU13sIZfkoRv2fcldR4C/ErRfyecVdS4y3ErxTxe8ZdSY23EL9SxO8ZdyU13kL8ShG/Z9yV1HgL8StF/J5xV1LjLcSvFPF7xl1JjbdwnF8p4veMu5IabyF+pYjfM+5KaryF+JUifs+4K6nxFuJXivg9466kxluIXyni94y7khpv8Td+d3PGnPi94+753ngL8StF/J5x93xvvIX4lSJ+z7h7vjfeQvxKEb9n3D3fG2/x9ww/d3PGnPi94+753ngL8Su1c5m3vzlfhCrunu+NtxC/Ui3LjL7+chf/8/DGGDN4dediEUq5e7433kL8SrUsczba+5z8rxk8/9GYw5X1E/823D3fG28hfqV2in9ijuLso7E5c7AIpdw93xtvIX6ldol/Nhq8S765H6586yf+bbh7vjfeQvxK7RZ/8vY/X/xrz9a24xB1cfd8b7yF4/xK7bbaX7zzL8XfwSK85u5Z2cOciV+p1vGbwcmrPw2Tjf0o3vR3sAivuXtW9jBn4leq7aG+m5+OkzX6dOXfrHzjJ/6tnpU9zJn4ldqlzO9ff/4hif/0ytkifOXuWdnDnIlfKU7vbcXds7KHORO/UsTfirtnZQ9zJn6liL8Vd8/KHuZM/EoRfyvunpU9zJn4lSL+Vtw9K3uYM2f4KUX8rbh7VvYwZ+JXivhbcfes7GHOxK8U8bfi7lnZw5yJXynib8Xds7KHORO/UsTfirtnZQ9zJn6liL8Vd8/KHuZM/EoRfyvunpU9zJnj/EoRfyvunpU9zJn4lSL+Vtw9K3uYM/ErRfytuHtW9jBn4leK+Ftx96zsYc7ErxTxt+LuWdnDnIlfKeJvxd2zsoc5E79SxN+Ku2dlD3MmfqV8iD/A/8TuhtzDnIlfKeJvxd2Qe5gzZ/gpRfytuBtyD3MmfqWIvxV3Q+5hzsSvFPG34m7IPcyZ+JUi/lbcDbmHORO/UsTfirsh9zBn4leK+FtxN+Qe5kz8ShF/K+6G3MOcOc6vFPG34m7IPcyZ+JUi/lbcDbmHORO/UsTfirsh9zBn4lfqaccf3IyJ/5Hm7ExIQyZ+r2ZM/I80Z2dCGjLxezVj4n+kOTsT0pCJ36sZE/8jzdmZkIZM/F7NmPgfac7OhDRk4vdqxpzh90hzdiakIRO/VzMm/keaszMhDZn4vZox8T/SnJ0JacjE79WMif+R5uxMSEMmfq9mTPyPNGdnQhoy8Xs1Y+J/pDk7E9KQid+rGRP/I83ZmZCGTPxezZjj/I80Z2dCGjLxezVj4n+kOTsT0pCJ36sZE/8jzdmZkIZM/F7NmPgfac7OhDRk4vdqxsT/SHN2JqQh7xR/dHt7e7f7Itw9XsHNmPgfac7OhDTk9vHfvDSZk7c7LsLd4xXcjIn/kebsTEhDbht/NDZmcHJxcfFyaMzhyrd/4vd8zsTfoZCG3Db+a7N3lX/5MDJnOy3C3eMV3IyJ/5Hm7ExIQ24ZfzQevFt8cz9c+dZP/J7PmTP8OhTSkFvGPxvtfa7/Jp+trf3o8Bh+/bXvEaAXXbzzT9ds9MNvxK9U+23+QbGT/2a4epsfniN+pVqvk7+P1+f3j4+Pn8X/vuhyRHhsxK9U+w3yhzfP0i36/dOr9RPDY8SvFHvjQPxKET++fet7BOgF8YP4lSJ+EL9SxA/iV4r4QfxKET+IXyniB/ErRfwgfqU8iN+gX9++9T2CJ6TvmrbhwWA9GMK2AhxyiGNmyG55MFgPhrCtAIcc4pgZslseDNaDIWwrwCGHOGaG7JYHg/VgCNsKcMghjpkhu+XBYD0YwrYCHHKIY2bIbnkwWA+GsK0AhxzimBmyWx4M1oMhbCvAIYc4ZobslgeD9WAI2wpwyCGOmSG75cFgPRjCtgIccohjZshueTBYD4awrQCHHOKYGbJbHgzWgyFsK8AhhzhmhuyWB4P1YAjbCnDIIY6ZIbsV1GABdIf4AaWIH1CK+AGliB9QivgBpYgfUIr4AaWIH1CK+AGliB9QivgBpYgfUIr4AaWIH1CK+AGleo4/+jA0g1d3/Q5itevsDzBezsVo67/0wmx0mf67drT+DLwYciiP9cNLYwYvNntoPRlynZ7jn6T/sY/6HcRqk/IJaY22/ksfRGOTlbR2tN4MvDJk7x/r+2E6jMO7xsF5N+Ra/cZ/P9y7iv9n8K7XUawUjQ+LV21rtPVf+iAOKStp7Wi9GfhiyIE81vF4f3c3fzg3ZyE9yjX6jX+S/kef+vm6mJmNFoOzRlv/pQe+DAfHWUlrR+vLwMshB/JY58O8H27y0Pox5Hq9xh+N9z7Pkwfz0MtNotT98Cz/yhpt/Zf9DXIhGh9cXWfbzOtG68vAyyEH9lhv9ND6NeSKXuPPH5L8AfLT1Pyvc2NO78Ro67/seaSp22SvWVLS2tF6M/DFkAN7rJN3/nAe5TrEv0a+AzoeYSj/dUOLf76IP6jHOhrH2/FBPcpLeo4/2xKa+PjIZKKxeXE3fxibI3u09V/2NkipiH/NaH0aeLGlEtJjPUn29wX1KC/hnX8js1E4L+3hvvNngniso0m6Cy+oR3kJ8W8kpP+6occfwpCzlZTAHuUl7O3fSDLSUHbnBra3P7EUv+dDfhiZ7LhEUI/yEo7zr5b/V7sfxv8EciD3OrDj/PPKyor/j/VsNHidfxnSo7yk3/inZvAuOVnycv2kfZmkO6HSs7ms0dZ/6YfFcbM1o/Vo4IvXqzAe68EuFHwAAARJSURBVEk5gJAe5SWc27/GVudxe6FYhw7orPPFST5BPNb5MLOBBvQoL+FTfes8vDFhfWyriD+gz5sVQw7jsZ4aK/6AHuUlfJ4fUIr4AaWIH1CK+AGliB9QivgBpYgfUIr4AaWIH1CK+AGliB9QivgBpYgfUIr4AaWIH1CK+AGliB9QivgBpYgfUIr4AaWIH1CK+AGliB9QivgBpYgfUIr4AaWIH1CK+AGliB9QivgBpYgfUIr4AaWIH1CK+MM2MQtH4obok/x2vPd5+d6ViTpxPzxaPxF8QPxha4r/4bzyWlAXf3WiThB/MIg/fLPR4V31Z9UEa+N30inxB4P4w0f8aIX4w1fGH70fmsGL+Jtpsh1wGa/Yv4z/PXgr4k8mMqdX5UTRe2MGr5JZTPb+M/765MqeKmfdZN3heu//npu9d/k0ydJe/C2Nf7HgqTlLbrofnj3KY4EtEH/4FvHPztON/4PPRdfTfHfApR1/tptgbzHRbJT+IJnHZO9/JF8O3llTFfcqb7LucJ38tHjpuR8mP36exF8uOB/c9eDdHJ4h/vAt4p+Yw6v5wzjZ9ZeufEfjQfKmP4l/UMY/Gx1cJT+7LNbQJyZeV4jfzM+SLwevs+mtqeb5vIub7DtcGyvq9OdfhunSFgueT5IpovHylgn6RvzhK+KfjdLA03/sLe+piP9+uFeszKcTzUbplGmeWezJtNZUmfIm+w7Xplybvx9m7/HlYYdp9jJ0xlq/n4g/fEX8RfDJe23x9fevf/xxKOKPxvHq+OmnxR2ylfVsFX+STRTPwJoqU95k3+G6XDUot+6P7AXnLxKs9XuI+MPXHP/DeXEKgL3D7026Y+Bdfodi89yKP0m6nCpT3mTfoSn+csHp5j5r/V4i/vA1xh+/fR/8/uMnudofi/74Mt1Nl7/zlxsI5du7NVX1JvsODfFbC05X+Vnr9xLxh69xmz/P9LoafzLReTFRfq9UtmFf/iSdqnqTfQc7/mK/frw0a8Hpev8fWOv3EfGHr35vf/rOvneVHpS3458mE81vstvT43vpD74M0x1+g7fZDKyp5vm8i5vsO9jxxz8/uovvksa/WHCyxMEz1vp9RPzhK4/zjxYH55MvX6d77bJD8pUdftnZPelExb3Sg/uDZ/kMrKky5U32HUT82c+fZ6v9xYKzn7PW7yPiD1/NGX7z+V+GcXHJXrvB6Z/j9fTqGX7JyXf5RPFUxcl8k8F/xPdIZ2BNlbJusu4g4p8/JFNkexsWC56npxuw1u8j4kdp0lzpipvWqfvsATxA/Cg5iT/e9r9cPxUeH/Gj5CD+ZPOfN34/ET9KLt75J+bgav1U6AHxA0oRP6AU8QNKET+gFPEDShE/oBTxA0oRP6AU8QNKET+gFPEDShE/oBTxA0oRP6AU8QNKET+gFPEDShE/oBTxA0oRP6AU8QNKET+gFPEDShE/oBTxA0oRP6AU8QNK/X//coqR3cxsqgAAAABJRU5ErkJggg==" alt="Total number of steps taken per day after interval-mean imputation."  />
+<p class="caption">Total number of steps taken per day after interval-mean imputation.</p>
+</div>
+<p>After imputation, the <strong>mean is
+10,766.19 steps per
+day</strong> (a difference of
+0.00 from the
+first part) and the <strong>median is
+10,766.19</strong>
+(an increase of
+1.19).
+The standard deviation decreases from
+4,269.18 to
+3,974.39.</p>
+<p>The eight imputed days each total 10,766.19 steps, which is the mean of the
+observed daily totals. Consequently, the mean is unchanged. All eight fall in
+the 10,000-12,500 bin, increasing its count from 18 to 26 days, while the
+other bins are unchanged. Imputation therefore makes the middle of the
+distribution more pronounced, raises the median slightly, and narrows the
+spread; it adds no new extreme days.</p>
+<h2 id="sec:are-there-differences-in-activity-patterns-between-weekdays-and-weekends">Are there differences in activity patterns between weekdays and weekends?</h2>
+<p>I use the imputed dataset for this comparison. Dates that fall on Saturday or
+Sunday are classified as <code>weekend</code>; the remaining dates are classified as
+<code>weekday</code>.</p>
+<pre><code class="language-r">imputed_activity$day_type &lt;- factor(
+  ifelse(
+    weekdays(imputed_activity$date) %in% c(&quot;Saturday&quot;, &quot;Sunday&quot;),
+    &quot;weekend&quot;,
+    &quot;weekday&quot;
+  ),
+  levels = c(&quot;weekday&quot;, &quot;weekend&quot;)
+)
+
+table(imputed_activity$day_type)
+</code></pre>
+<pre><code>## 
+## weekday weekend 
+##   12960    4608
+</code></pre>
+<pre><code class="language-r">day_type_profile &lt;- aggregate(
+  steps ~ day_type + interval + time_minutes,
+  data = imputed_activity,
+  FUN = mean
+)
+day_type_profile &lt;- day_type_profile[order(day_type_profile$day_type, day_type_profile$time_minutes), ]
+
+nrow(day_type_profile)
+</code></pre>
+<pre><code>## [1] 576
+</code></pre>
+<pre><code class="language-r">head(day_type_profile, 3)
+</code></pre>
+<pre><code>##   day_type interval time_minutes     steps
+## 1  weekday        0            0 2.2511530
+## 3  weekday        5            5 0.4452830
+## 5  weekday       10           10 0.1731656
+</code></pre>
+<pre><code class="language-r">print(
+  xyplot(
+    steps ~ time_minutes | day_type,
+    data = day_type_profile,
+    type = &quot;l&quot;,
+    layout = c(1, 2),
+    as.table = TRUE,
+    xlab = &quot;Time of day (five-minute intervals)&quot;,
+    ylab = &quot;Average number of steps&quot;,
+    main = &quot;Weekday and weekend activity patterns&quot;,
+    scales = list(
+      x = list(at = time_ticks, labels = time_labels, cex = 0.75),
+      y = list(relation = &quot;same&quot;)
+    ),
+    col = &quot;#1F618D&quot;,
+    lwd = 1.5
+  )
+)
+</code></pre>
+<div class="figure" style="text-align: center">
+<img src="data:image/png;base64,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" alt="Average number of steps by five-minute interval on weekdays and weekends after imputation."  />
+<p class="caption">Average number of steps by five-minute interval on weekdays and weekends after imputation.</p>
+</div>
+<pre><code class="language-r">type_means &lt;- aggregate(steps ~ day_type, data = day_type_profile, FUN = mean)
+type_peaks &lt;- do.call(
+  rbind,
+  lapply(
+    split(day_type_profile, day_type_profile$day_type),
+    function(d) d[which.max(d$steps), ]
+  )
+)
+
+type_means
+</code></pre>
+<pre><code>##   day_type    steps
+## 1  weekday 35.61058
+## 2  weekend 42.36640
+</code></pre>
+<pre><code class="language-r">type_peaks[c(&quot;day_type&quot;, &quot;interval&quot;, &quot;steps&quot;)]
+</code></pre>
+<pre><code>##         day_type interval    steps
+## weekday  weekday      835 230.3782
+## weekend  weekend      915 166.6392
+</code></pre>
+<p>Yes, the patterns differ. The mean of the five-minute averages is
+35.61
+steps per interval on weekdays and
+42.37
+on weekends, so activity is higher on average on weekends. The weekday curve
+has a sharp morning peak at interval
+835 (08:35), averaging
+230.38
+steps, whereas the weekend curve peaks later at interval
+915 (09:15) with
+166.64
+steps and has more sustained activity through the middle of the day. Thus
+weekdays show a concentrated early-morning peak, while weekend activity is
+more evenly spread across the day.</p>
+
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
+</body>
+</html>
